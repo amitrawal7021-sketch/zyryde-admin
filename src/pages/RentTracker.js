@@ -78,12 +78,17 @@ function RentTracker() {
 
   const handleNav = (label) => {
     setActiveNav(label);
-if (label === 'Drivers') navigate('/drivers');
+    if (label === 'Drivers') navigate('/drivers');
     if (label === 'Rent Tracker') navigate('/rent-tracker');
+    if (label === 'Logout') {
+      localStorage.removeItem('zyryde_user');
+      navigate('/login');
+    }
   };
 
   const totalDue = drivers.reduce((s, d) => s + d.totalDue, 0);
   const totalWeeklyRent = drivers.reduce((s, d) => s + d.weeklyRent, 0);
+  const user = JSON.parse(localStorage.getItem('zyryde_user') || '{}');
 
   const navItems = [
     { section: 'Main', items: [{ icon: '📊', label: 'Dashboard' }, { icon: '👤', label: 'Drivers' }, { icon: '🚗', label: 'Fleet' }, { icon: '💰', label: 'Rent Tracker' }] },
@@ -117,8 +122,8 @@ if (label === 'Drivers') navigate('/drivers');
         <div style={styles.topbar}>
           <div style={styles.topbarTitle}>Rent Tracker — Weekly Collection</div>
           <div style={styles.topbarRight}>
-            <span style={{ fontSize: '11px', color: '#64748b' }}>Amit Rawal</span>
-            <div style={styles.avatar}>AR</div>
+            <span style={{ fontSize: '11px', color: '#64748b' }}>{user.name || 'Amit Rawal'}</span>
+            <div style={styles.avatar}>{user.initials || 'AR'}</div>
           </div>
         </div>
 
